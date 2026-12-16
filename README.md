@@ -6,10 +6,11 @@
 [![Python 3.13.15](https://img.shields.io/badge/Python-3.13.15-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn 1.10.0](https://img.shields.io/badge/scikit--learn-1.10.0-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![Pandas 3.1.2](https://img.shields.io/badge/Pandas-3.1.2-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![Streamlit 1.68.0](https://img.shields.io/badge/Streamlit-1.68.0-047857?style=for-the-badge&logo=streamlit&logoColor=white)](./app.py)
+[![Streamlit Live App](https://img.shields.io/badge/Streamlit-Live%20App-047857?style=for-the-badge&logo=streamlit&logoColor=white)](https://shopper-spectrum-fazkvxrzohusddnrayvrzr.streamlit.app/)
 [![Altair 6.4.0](https://img.shields.io/badge/Altair-6.4.0-10B981?style=for-the-badge)](https://altair-viz.github.io/)
 [![Test Coverage 91%](https://img.shields.io/badge/Coverage-91%25%20CI%20Enforced-047857?style=for-the-badge)](./.github/workflows/ci.yml)
 [![Release V6.0](https://img.shields.io/badge/Release-V6.0-142D26?style=for-the-badge)](./config.json)
+[![Author](https://img.shields.io/badge/Author-Venkata%20Sai%20Ravish%20Punati-blueviolet?style=for-the-badge)](https://github.com/pvsairavish)
 
 <br/>
 
@@ -21,8 +22,9 @@
 
 ---
 
-**Artifacts & Entrypoints:**  
-[`app.py` (Streamlit App)](./app.py) · [`Shopper_Spectrum_Complete.ipynb` (Kaggle EDA & Training)](./notebooks/Shopper_Spectrum_Complete.ipynb) · [`ci.yml` (GitHub Actions CI)](./.github/workflows/ci.yml) · [`requirements-lock.txt`](./requirements-lock.txt)
+### 🌐 **Live Interactive Web Application**
+👉 **[Launch Shopper Spectrum V6 on Streamlit Cloud](https://shopper-spectrum-fazkvxrzohusddnrayvrzr.streamlit.app/)** 👈  
+*[Explore Kaggle Notebook](./notebooks/Shopper_Spectrum_Complete.ipynb) · [GitHub Repository](https://github.com/pvsairavish/Shopper-Spectrum) · [CI Workflow](./.github/workflows/ci.yml) · [`requirements-lock.txt`](./requirements-lock.txt)*
 
 </div>
 
@@ -40,6 +42,7 @@
 - [Interactive UI / UX Design & Capabilities](#-interactive-ui--ux-design--capabilities)
 - [Project Directory Structure](#-project-directory-structure)
 - [Local Installation & Setup](#-local-installation--setup)
+- [Author & Acknowledgements](#-author--acknowledgements)
 - [Dataset Provenance & Disclaimer](#-dataset-provenance--disclaimer)
 
 ---
@@ -399,7 +402,17 @@ Get-FileHash data\online_retail.csv -Algorithm SHA256
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
-Open your browser at **`http://localhost:8501`**.
+Open your browser at **`http://localhost:8501`** — or open the deployed app directly at **[Shopper Spectrum V6 Live App](https://shopper-spectrum-fazkvxrzohusddnrayvrzr.streamlit.app/)**.
+
+---
+
+## 👨‍💻 Author & Acknowledgements
+
+**Venkata Sai Ravish Punati**  
+- **GitHub:** [@pvsairavish](https://github.com/pvsairavish)  
+- **Repository:** [Shopper-Spectrum](https://github.com/pvsairavish/Shopper-Spectrum)  
+- **Email:** punatiravish@gmail.com  
+- **Live App:** [https://shopper-spectrum-fazkvxrzohusddnrayvrzr.streamlit.app/](https://shopper-spectrum-fazkvxrzohusddnrayvrzr.streamlit.app/)
 
 ---
 
