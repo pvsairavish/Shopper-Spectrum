@@ -416,7 +416,3 @@ Open your browser at **`http://localhost:8501`** — or open the deployed app di
 
 ---
 
-## ⚖️ Dataset Provenance & Disclaimer
-
-- **Original Dataset Source:** [Online Retail Dataset (Google Drive)](https://drive.google.com/file/d/1rzRwxm_CJxcRzfoo9Ix37A2JTlMummY-/view?usp=sharing) · SHA-256 `04f59d79e0263f7a5102d64b3a72edd22836355826cda66a162214cb2f35d2f5`.
-- *Academic & Analytical Note:* Customer segment labels (`High-Value`, `Regular`, `Occasional`, `At-Risk`) are unsupervised K-Means cluster assignments calibrated on historical RFM behavior (`Snapshot: 2023-12-10 12:50:00`), not supervised churn probabilities.
