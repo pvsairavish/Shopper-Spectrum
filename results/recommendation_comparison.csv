@@ -1,0 +1,11 @@
+Method,Precision@5,Recall@5,NDCG@5,HitRate@5,Catalog_Coverage_Pct
+Hybrid (SVD k=75 + TF-IDF),0.0879,0.0343,0.0969,0.2955,20.7
+Truncated SVD (k=75),0.0806,0.0335,0.0901,0.2823,18.74
+Cosine — Binary + TF-IDF,0.0743,0.0312,0.0824,0.2517,22.54
+Jaccard Similarity,0.0727,0.0302,0.0804,0.2533,18.16
+Cosine — Binary,0.0641,0.0261,0.0685,0.2252,13.69
+Cosine — Log1p Quantity,0.0601,0.0265,0.0665,0.2144,14.43
+Asymmetric Jaccard (alpha=0.75),0.0452,0.0186,0.0507,0.173,5.52
+Popularity Baseline,0.029,0.0109,0.0316,0.125,1.16
+Cosine — Quantity,0.0243,0.0099,0.0269,0.101,21.03
+Hybrid 2-Item Basket Sim (k=75),0.0217,0.0138,0.0236,0.0894,40.67

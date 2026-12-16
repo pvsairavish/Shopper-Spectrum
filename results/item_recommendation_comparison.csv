@@ -1,0 +1,10 @@
+Method,Precision@5,Recall@5,NDCG@5,HitRate@5,Recent_HitRate@5,Catalog_Coverage_Pct
+Item Asymmetric Jaccard (alpha=0.75),0.0276,0.0127,0.0288,0.1124,0.1233,53.89
+Item Jaccard Similarity,0.025,0.0118,0.026,0.1005,0.1126,70.23
+Item Cosine — Binary,0.025,0.0116,0.0259,0.1008,0.1134,69.78
+Item Hybrid (w=0.50 Jaccard + TF-IDF),0.0246,0.0113,0.0253,0.0991,0.1209,74.25
+Item Popularity Baseline,0.0237,0.0099,0.0248,0.1055,0.1051,0.17
+Item Cosine — Log1p Quantity,0.0232,0.0104,0.0243,0.093,0.1084,68.1
+Item Cosine — Binary + TF-IDF,0.0228,0.0107,0.024,0.0928,0.1109,76.21
+Item SVD Embedding Cosine (k=75),0.0208,0.0092,0.0221,0.0853,0.101,68.63
+Item Cosine — Quantity,0.0121,0.0052,0.0135,0.0532,0.0555,61.56

@@ -1,0 +1,29 @@
+name: Shopper Spectrum CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install locked dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt
+
+      - name: Run automated tests and enforce >=90% coverage on src and utils
+        run: |
+          python -m coverage run --source=src,utils -m unittest discover -s tests -v
+          python -m coverage report -m --fail-under=90

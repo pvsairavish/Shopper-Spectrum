@@ -1,0 +1,69 @@
+{
+  "version": "6.0",
+  "preprocessing_pipeline": "Log1p + StandardScaler",
+  "clustering_model": "K-Means (k=4)",
+  "feature_order": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "snapshot_date": "2023-12-10 12:50:00",
+  "training_bounds": {
+    "Recency_min": 1.0,
+    "Recency_max": 374.0,
+    "Frequency_min": 1.0,
+    "Frequency_max": 206.0,
+    "Monetary_min": 3.75,
+    "Monetary_max": 279138.02
+  },
+  "cluster_to_segment": {
+    "0": "High-Value",
+    "2": "Regular",
+    "3": "Occasional",
+    "1": "At-Risk"
+  },
+  "segment_descriptions": {
+    "High-Value": "Recent, frequent, and high-spending VIP customers. Prioritize loyalty perks and early-access campaigns.",
+    "Regular": "Consistent repeat buyers with steady order frequency and spend. Target with cross-sell bundles.",
+    "Occasional": "Infrequent shoppers with moderate recency. Re-engage with seasonal promotions and personalized offers.",
+    "At-Risk": "Inactivity-based RFM segment (longest time since purchase, lowest frequency/spend). Trigger win-back offers."
+  },
+  "cluster_profiles": [
+    {
+      "Cluster": 0,
+      "Segment": "High-Value",
+      "Customer_Count": 686,
+      "Recency_Mean": 11.82,
+      "Frequency_Mean": 13.94,
+      "Monetary_Mean": 8168.7,
+      "RFM_Score_Mean": 14.07
+    },
+    {
+      "Cluster": 2,
+      "Segment": "Regular",
+      "Customer_Count": 1177,
+      "Recency_Mean": 67.49,
+      "Frequency_Mean": 4.16,
+      "Monetary_Mean": 1797.63,
+      "RFM_Score_Mean": 10.16
+    },
+    {
+      "Cluster": 3,
+      "Segment": "Occasional",
+      "Customer_Count": 835,
+      "Recency_Mean": 18.29,
+      "Frequency_Mean": 2.12,
+      "Monetary_Mean": 532.91,
+      "RFM_Score_Mean": 8.67
+    },
+    {
+      "Cluster": 1,
+      "Segment": "At-Risk",
+      "Customer_Count": 1636,
+      "Recency_Mean": 182.74,
+      "Frequency_Mean": 1.33,
+      "Monetary_Mean": 350.07,
+      "RFM_Score_Mean": 4.86
+    }
+  ]
+}

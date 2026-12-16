@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-14T12:05:27.632697+00:00",
+  "os": "Windows 11",
+  "machine": "AMD64",
+  "cpu_count": 8,
+  "python_version": "3.13.15",
+  "scikit_learn_version": "1.10.0",
+  "pandas_version": "3.1.2",
+  "numpy_version": "2.5.5",
+  "cache_state": "warm",
+  "warmup_runs": 5,
+  "single_rfm_iterations": 100,
+  "single_rfm_mean_ms": 1.045,
+  "single_rfm_p95_ms": 1.72,
+  "batch_1000_ms": 54.47,
+  "item_lookup_iterations": 100,
+  "item_lookup_mean_ms": 0.0022,
+  "item_lookup_p95_ms": 0.0029,
+  "hybrid_basket_iterations": 20,
+  "hybrid_basket_mean_ms": 14.71,
+  "hybrid_basket_p95_ms": 23.63,
+  "note": "Measures core model/lookup inference latency, separate from full Streamlit browser page rendering."
+}

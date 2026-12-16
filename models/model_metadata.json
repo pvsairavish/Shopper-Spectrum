@@ -1,0 +1,423 @@
+{
+  "project": "Shopper Spectrum: Customer Segmentation & Product Recommendations",
+  "version": "6.0",
+  "numerical_precision_policy": "Similarity rounded to 6 decimals for deterministic tie resolution; 4 decimals stored in lookup.",
+  "provenance": {
+    "python_version": "3.13.15",
+    "scikit_learn_version": "1.10.0",
+    "pandas_version": "3.1.2",
+    "numpy_version": "2.5.5",
+    "dataset_sha256": "04f59d79e0263f7a5102d64b3a72edd22836355826cda66a162214cb2f35d2f5",
+    "dataset_file_bytes": 48581636,
+    "dataset_source": "https://drive.google.com/file/d/1rzRwxm_CJxcRzfoo9Ix37A2JTlMummY-/view?usp=sharing"
+  },
+  "dataset_audit": {
+    "dataset_sha256": "04f59d79e0263f7a5102d64b3a72edd22836355826cda66a162214cb2f35d2f5",
+    "raw_rows": 541909,
+    "clean_rows": 391150,
+    "invalid_dates": 0,
+    "raw_missing_customer_id": 135080,
+    "raw_cancelled_records": 9288,
+    "raw_duplicate_rows": 5268,
+    "duplicates_actually_removed": 5192,
+    "service_rows_removed": 1542,
+    "unique_customers": 4334,
+    "unique_invoices": 18402,
+    "unique_stockcodes": 3659,
+    "total_merchandise_sales": 8737227.64
+  },
+  "snapshot_date": "2023-12-10 12:50:00",
+  "splits": {
+    "val_cutoff_70pct": "2023-10-07 13:34:00",
+    "test_cutoff_85pct": "2023-11-11 12:11:00",
+    "train_rows_70pct": 273815,
+    "val_rows_15pct": 58678,
+    "test_rows_15pct": 58657,
+    "test_warm_users": 1208,
+    "test_cold_start_users": 235,
+    "test_item_random_queries": 3611,
+    "test_item_unique_seed_skus": 1593,
+    "test_basket_queries": 2318
+  },
+  "selected_preprocessing": "Log1p + StandardScaler",
+  "selected_clustering_model": "K-Means (k=4)",
+  "silhouette_score": 0.3381,
+  "selected_personalized_recommender": "Hybrid (SVD k=75 + TF-IDF)",
+  "selected_item_recommender": "Item Asymmetric Jaccard (alpha=0.75)",
+  "best_svd_components": 75,
+  "best_item_hybrid_weight": 0.5,
+  "personalized_test_top": {
+    "Method": "Hybrid (SVD k=75 + TF-IDF)",
+    "Precision@5": 0.0879,
+    "Recall@5": 0.0343,
+    "NDCG@5": 0.0969,
+    "HitRate@5": 0.2955,
+    "Catalog_Coverage_Pct": 20.7
+  },
+  "item_test_top": {
+    "Method": "Item Asymmetric Jaccard (alpha=0.75)",
+    "Precision@5": 0.0276,
+    "Recall@5": 0.0127,
+    "NDCG@5": 0.0288,
+    "HitRate@5": 0.1124,
+    "Recent_HitRate@5": 0.1233,
+    "Catalog_Coverage_Pct": 53.89
+  },
+  "basket_test_top": {
+    "Method": "Item Asymmetric Jaccard (alpha=0.75)",
+    "Precision@5": 0.1974,
+    "Recall@5": 0.091,
+    "NDCG@5": 0.2379,
+    "HitRate@5": 0.5608,
+    "Catalog_Coverage_Pct": 40.73
+  },
+  "cold_start_test_baseline": {
+    "Precision@5": 0.0638,
+    "Recall@5": 0.0228,
+    "NDCG@5": 0.0773,
+    "HitRate@5": 0.2638,
+    "Catalog_Coverage_Pct": 0.14
+  },
+  "market_basket_rules_count": 100,
+  "clustering_comparison": [
+    {
+      "Model": "DBSCAN (eps=0.65, ms=5)",
+      "Clusters": 2,
+      "Silhouette": 0.5641,
+      "DB_Index": 0.3723,
+      "CH_Score": 59.03,
+      "Inertia": "N/A",
+      "Stability_ARI_Mean": "N/A",
+      "Stability_ARI_Std": "N/A",
+      "Stability_ARI_P05": "N/A",
+      "Stability_ARI_P95": "N/A",
+      "ARI_70": "N/A",
+      "ARI_80": "N/A",
+      "ARI_90": "N/A",
+      "Noise_Pct": 0.65,
+      "Exec_Time_Sec": 4.3115,
+      "Min_Cluster_Size": 6,
+      "Native_Predict": "No (requires proxy)",
+      "Business_Interpretability": "Low (2 clusters)"
+    },
+    {
+      "Model": "K-Means (k=4)",
+      "Clusters": 4,
+      "Silhouette": 0.3381,
+      "DB_Index": 1.0131,
+      "CH_Score": 3329.68,
+      "Inertia": 3931.76,
+      "Stability_ARI_Mean": 0.9418,
+      "Stability_ARI_Std": 0.0376,
+      "Stability_ARI_P05": 0.8792,
+      "Stability_ARI_P95": 0.9885,
+      "ARI_70": 0.9257,
+      "ARI_80": 0.9447,
+      "ARI_90": 0.9551,
+      "Noise_Pct": 0.0,
+      "Exec_Time_Sec": 0.1399,
+      "Min_Cluster_Size": 686,
+      "Native_Predict": "Yes",
+      "Business_Interpretability": "High (4 balanced tiers, min=686)"
+    },
+    {
+      "Model": "Agglomerative Ward (k=4)",
+      "Clusters": 4,
+      "Silhouette": 0.2428,
+      "DB_Index": 1.2255,
+      "CH_Score": 2780.1,
+      "Inertia": "N/A",
+      "Stability_ARI_Mean": 0.4383,
+      "Stability_ARI_Std": 0.1225,
+      "Stability_ARI_P05": 0.293,
+      "Stability_ARI_P95": 0.6767,
+      "ARI_70": 0.4118,
+      "ARI_80": 0.4132,
+      "ARI_90": 0.49,
+      "Noise_Pct": 0.0,
+      "Exec_Time_Sec": 0.4865,
+      "Min_Cluster_Size": 633,
+      "Native_Predict": "No (requires proxy)",
+      "Business_Interpretability": "High (4 balanced tiers, min=633)"
+    },
+    {
+      "Model": "BIRCH (k=4)",
+      "Clusters": 4,
+      "Silhouette": 0.1758,
+      "DB_Index": 1.4422,
+      "CH_Score": 1868.99,
+      "Inertia": "N/A",
+      "Stability_ARI_Mean": 0.3028,
+      "Stability_ARI_Std": 0.0704,
+      "Stability_ARI_P05": 0.1772,
+      "Stability_ARI_P95": 0.4104,
+      "ARI_70": 0.2974,
+      "ARI_80": 0.3032,
+      "ARI_90": 0.3079,
+      "Noise_Pct": 0.0,
+      "Exec_Time_Sec": 0.1524,
+      "Min_Cluster_Size": 215,
+      "Native_Predict": "Yes",
+      "Business_Interpretability": "Moderate (nc=4, min=215)"
+    },
+    {
+      "Model": "Gaussian Mixture (GMM, k=4)",
+      "Clusters": 4,
+      "Silhouette": 0.1752,
+      "DB_Index": 1.7082,
+      "CH_Score": 2167.71,
+      "Inertia": "N/A",
+      "Stability_ARI_Mean": 0.9565,
+      "Stability_ARI_Std": 0.0366,
+      "Stability_ARI_P05": 0.889,
+      "Stability_ARI_P95": 0.9907,
+      "ARI_70": 0.9375,
+      "ARI_80": 0.9569,
+      "ARI_90": 0.9751,
+      "Noise_Pct": 0.0,
+      "Exec_Time_Sec": 0.4607,
+      "Min_Cluster_Size": 831,
+      "Native_Predict": "Yes (probabilistic)",
+      "Business_Interpretability": "High (4 balanced tiers, min=831)"
+    }
+  ],
+  "personalized_test_comparison": [
+    {
+      "Method": "Hybrid (SVD k=75 + TF-IDF)",
+      "Precision@5": 0.0879,
+      "Recall@5": 0.0343,
+      "NDCG@5": 0.0969,
+      "HitRate@5": 0.2955,
+      "Catalog_Coverage_Pct": 20.7
+    },
+    {
+      "Method": "Truncated SVD (k=75)",
+      "Precision@5": 0.0806,
+      "Recall@5": 0.0335,
+      "NDCG@5": 0.0901,
+      "HitRate@5": 0.2823,
+      "Catalog_Coverage_Pct": 18.74
+    },
+    {
+      "Method": "Cosine \u2014 Binary + TF-IDF",
+      "Precision@5": 0.0743,
+      "Recall@5": 0.0312,
+      "NDCG@5": 0.0824,
+      "HitRate@5": 0.2517,
+      "Catalog_Coverage_Pct": 22.54
+    },
+    {
+      "Method": "Jaccard Similarity",
+      "Precision@5": 0.0727,
+      "Recall@5": 0.0302,
+      "NDCG@5": 0.0804,
+      "HitRate@5": 0.2533,
+      "Catalog_Coverage_Pct": 18.16
+    },
+    {
+      "Method": "Cosine \u2014 Binary",
+      "Precision@5": 0.0641,
+      "Recall@5": 0.0261,
+      "NDCG@5": 0.0685,
+      "HitRate@5": 0.2252,
+      "Catalog_Coverage_Pct": 13.69
+    },
+    {
+      "Method": "Cosine \u2014 Log1p Quantity",
+      "Precision@5": 0.0601,
+      "Recall@5": 0.0265,
+      "NDCG@5": 0.0665,
+      "HitRate@5": 0.2144,
+      "Catalog_Coverage_Pct": 14.43
+    },
+    {
+      "Method": "Asymmetric Jaccard (alpha=0.75)",
+      "Precision@5": 0.0452,
+      "Recall@5": 0.0186,
+      "NDCG@5": 0.0507,
+      "HitRate@5": 0.173,
+      "Catalog_Coverage_Pct": 5.52
+    },
+    {
+      "Method": "Popularity Baseline",
+      "Precision@5": 0.029,
+      "Recall@5": 0.0109,
+      "NDCG@5": 0.0316,
+      "HitRate@5": 0.125,
+      "Catalog_Coverage_Pct": 1.16
+    },
+    {
+      "Method": "Cosine \u2014 Quantity",
+      "Precision@5": 0.0243,
+      "Recall@5": 0.0099,
+      "NDCG@5": 0.0269,
+      "HitRate@5": 0.101,
+      "Catalog_Coverage_Pct": 21.03
+    },
+    {
+      "Method": "Hybrid 2-Item Basket Sim (k=75)",
+      "Precision@5": 0.0217,
+      "Recall@5": 0.0138,
+      "NDCG@5": 0.0236,
+      "HitRate@5": 0.0894,
+      "Catalog_Coverage_Pct": 40.67
+    }
+  ],
+  "item_test_comparison": [
+    {
+      "Method": "Item Asymmetric Jaccard (alpha=0.75)",
+      "Precision@5": 0.0276,
+      "Recall@5": 0.0127,
+      "NDCG@5": 0.0288,
+      "HitRate@5": 0.1124,
+      "Recent_HitRate@5": 0.1233,
+      "Catalog_Coverage_Pct": 53.89
+    },
+    {
+      "Method": "Item Jaccard Similarity",
+      "Precision@5": 0.025,
+      "Recall@5": 0.0118,
+      "NDCG@5": 0.026,
+      "HitRate@5": 0.1005,
+      "Recent_HitRate@5": 0.1126,
+      "Catalog_Coverage_Pct": 70.23
+    },
+    {
+      "Method": "Item Cosine \u2014 Binary",
+      "Precision@5": 0.025,
+      "Recall@5": 0.0116,
+      "NDCG@5": 0.0259,
+      "HitRate@5": 0.1008,
+      "Recent_HitRate@5": 0.1134,
+      "Catalog_Coverage_Pct": 69.78
+    },
+    {
+      "Method": "Item Hybrid (w=0.50 Jaccard + TF-IDF)",
+      "Precision@5": 0.0246,
+      "Recall@5": 0.0113,
+      "NDCG@5": 0.0253,
+      "HitRate@5": 0.0991,
+      "Recent_HitRate@5": 0.1209,
+      "Catalog_Coverage_Pct": 74.25
+    },
+    {
+      "Method": "Item Popularity Baseline",
+      "Precision@5": 0.0237,
+      "Recall@5": 0.0099,
+      "NDCG@5": 0.0248,
+      "HitRate@5": 0.1055,
+      "Recent_HitRate@5": 0.1051,
+      "Catalog_Coverage_Pct": 0.17
+    },
+    {
+      "Method": "Item Cosine \u2014 Log1p Quantity",
+      "Precision@5": 0.0232,
+      "Recall@5": 0.0104,
+      "NDCG@5": 0.0243,
+      "HitRate@5": 0.093,
+      "Recent_HitRate@5": 0.1084,
+      "Catalog_Coverage_Pct": 68.1
+    },
+    {
+      "Method": "Item Cosine \u2014 Binary + TF-IDF",
+      "Precision@5": 0.0228,
+      "Recall@5": 0.0107,
+      "NDCG@5": 0.024,
+      "HitRate@5": 0.0928,
+      "Recent_HitRate@5": 0.1109,
+      "Catalog_Coverage_Pct": 76.21
+    },
+    {
+      "Method": "Item SVD Embedding Cosine (k=75)",
+      "Precision@5": 0.0208,
+      "Recall@5": 0.0092,
+      "NDCG@5": 0.0221,
+      "HitRate@5": 0.0853,
+      "Recent_HitRate@5": 0.101,
+      "Catalog_Coverage_Pct": 68.63
+    },
+    {
+      "Method": "Item Cosine \u2014 Quantity",
+      "Precision@5": 0.0121,
+      "Recall@5": 0.0052,
+      "NDCG@5": 0.0135,
+      "HitRate@5": 0.0532,
+      "Recent_HitRate@5": 0.0555,
+      "Catalog_Coverage_Pct": 61.56
+    }
+  ],
+  "basket_test_comparison": [
+    {
+      "Method": "Item Asymmetric Jaccard (alpha=0.75)",
+      "Precision@5": 0.1974,
+      "Recall@5": 0.091,
+      "NDCG@5": 0.2379,
+      "HitRate@5": 0.5608,
+      "Catalog_Coverage_Pct": 40.73
+    },
+    {
+      "Method": "Item Cosine \u2014 Binary",
+      "Precision@5": 0.1873,
+      "Recall@5": 0.0888,
+      "NDCG@5": 0.2271,
+      "HitRate@5": 0.5332,
+      "Catalog_Coverage_Pct": 52.98
+    },
+    {
+      "Method": "Item Jaccard Similarity",
+      "Precision@5": 0.1868,
+      "Recall@5": 0.0875,
+      "NDCG@5": 0.2254,
+      "HitRate@5": 0.528,
+      "Catalog_Coverage_Pct": 53.39
+    },
+    {
+      "Method": "Item Hybrid (w=0.50 Jaccard + TF-IDF)",
+      "Precision@5": 0.1829,
+      "Recall@5": 0.0876,
+      "NDCG@5": 0.2224,
+      "HitRate@5": 0.5242,
+      "Catalog_Coverage_Pct": 56.54
+    },
+    {
+      "Method": "Item Cosine \u2014 Binary + TF-IDF",
+      "Precision@5": 0.175,
+      "Recall@5": 0.0837,
+      "NDCG@5": 0.2147,
+      "HitRate@5": 0.5078,
+      "Catalog_Coverage_Pct": 59.91
+    },
+    {
+      "Method": "Item Cosine \u2014 Log1p Quantity",
+      "Precision@5": 0.175,
+      "Recall@5": 0.0833,
+      "NDCG@5": 0.2144,
+      "HitRate@5": 0.5013,
+      "Catalog_Coverage_Pct": 52.12
+    },
+    {
+      "Method": "Item SVD Embedding Cosine (k=75)",
+      "Precision@5": 0.155,
+      "Recall@5": 0.0746,
+      "NDCG@5": 0.1921,
+      "HitRate@5": 0.4625,
+      "Catalog_Coverage_Pct": 55.74
+    },
+    {
+      "Method": "Item Cosine \u2014 Quantity",
+      "Precision@5": 0.078,
+      "Recall@5": 0.037,
+      "NDCG@5": 0.0984,
+      "HitRate@5": 0.2666,
+      "Catalog_Coverage_Pct": 47.1
+    },
+    {
+      "Method": "Item Popularity Baseline",
+      "Precision@5": 0.0618,
+      "Recall@5": 0.0191,
+      "NDCG@5": 0.067,
+      "HitRate@5": 0.2563,
+      "Catalog_Coverage_Pct": 0.17
+    }
+  ]
+}

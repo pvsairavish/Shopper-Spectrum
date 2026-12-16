@@ -1,0 +1,21 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.coverage
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large raw datasets & downloadable bundles
+data/*.csv
+*.zip
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

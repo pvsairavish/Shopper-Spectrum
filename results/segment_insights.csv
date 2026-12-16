@@ -1,0 +1,5 @@
+Segment,Customers,Total_Revenue,Avg_Recency_Days,Avg_Frequency,Avg_Spend,Avg_Unique_SKUs,Avg_Tenure_Days,Revenue_Share_Pct,Customer_Share_Pct
+High-Value,686,5603729.81,11.82,13.94,8168.7,156.88,299.05,64.14,15.83
+Regular,1177,2115806.44,67.49,4.16,1797.63,74.29,195.33,24.22,27.16
+At-Risk,1636,572713.85,182.74,1.33,350.07,22.33,26.43,6.55,37.75
+Occasional,835,444977.54,18.29,2.12,532.91,41.47,103.43,5.09,19.27

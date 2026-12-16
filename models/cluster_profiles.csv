@@ -1,0 +1,5 @@
+Cluster,Segment,Customer_Count,Recency_Mean,Frequency_Mean,Monetary_Mean,RFM_Score_Mean
+0,High-Value,686,11.82,13.94,8168.7,14.07
+2,Regular,1177,67.49,4.16,1797.63,10.16
+3,Occasional,835,18.29,2.12,532.91,8.67
+1,At-Risk,1636,182.74,1.33,350.07,4.86

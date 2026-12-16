@@ -1,0 +1,13 @@
+{
+  "app_title": "Shopper Spectrum | E-Commerce Intelligence",
+  "expected_artifact_version": "6.0",
+  "models_dir": "models",
+  "results_dir": "results",
+  "default_rfm_inputs": {
+    "recency": 45,
+    "frequency": 3,
+    "monetary": 850.0
+  },
+  "default_product_query": "GREEN VINTAGE SPOT BEAKER",
+  "top_k_recommendations": 5
+}
